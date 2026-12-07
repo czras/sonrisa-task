@@ -9,3 +9,4 @@
 - [0007 - USGS feasibility](0007-usgs-feasibility.md)
 - [0008 - Subscription model](0008-subscription-model.md)
 - [0009 - Milestone 2 decisions](0009-milestone-2-decisions.md)
+- [0010 - Milestone 2 framework decision](0010-milestone-2-framework-decision.md)
