@@ -87,6 +87,18 @@ go version
 
 Confirm that the reported version is at least 1.23. If the Ubuntu/Debian repository provides an older version, install a current Linux Go distribution from [the official Go downloads](https://go.dev/dl/) and follow the official installation instructions instead.
 
+### Arch Linux
+
+Arch is a rolling-release distribution, so install the current packages and verify that the installed Go version meets the project's Go 1.23+ requirement:
+
+```bash
+sudo pacman -Syu
+sudo pacman -S --needed curl go ca-certificates git sqlite
+go version
+```
+
+The `go` package provides the Go toolchain, and `curl` is used for the HTTP smoke tests. The `sqlite` package provides the optional `sqlite3` command-line client for inspecting the local database.
+
 ### RHEL / Rocky Linux / AlmaLinux
 
 Install the supporting command-line tools:
