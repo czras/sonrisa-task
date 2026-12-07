@@ -30,7 +30,14 @@ CREATE TABLE IF NOT EXISTS subscriptions (
 INSERT OR IGNORE INTO schema_migrations(version) VALUES (1);
 PRAGMA foreign_keys = ON;
 `)
-	return err
+	if err != nil { return err }
+	var version int
+	if err := db.QueryRow("SELECT COALESCE(MAX(version), 0) FROM schema_migrations").Scan(&version); err != nil { return err }
+	if version < 2 {
+		if _, err := db.Exec("ALTER TABLE subscriptions ADD COLUMN recipient_email TEXT NOT NULL DEFAULT ''"); err != nil { return err }
+		if _, err := db.Exec("INSERT INTO schema_migrations(version) VALUES (2)"); err != nil { return err }
+	}
+	return nil
 }
 
 func (s Store) ensureDemoUser(email string) (int64, error) {

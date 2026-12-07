@@ -31,7 +31,7 @@ func TestRoutes(t *testing.T) {
 		},
 		{
 			name: "create subscription", method: http.MethodPost, path: "/subscriptions",
-			body: url.Values{"geography": {"europe"}, "magnitude": {"4.5"}}.Encode(),
+			body: url.Values{"geography": {"europe"}, "magnitude": {"4.5"}, "email": {"alerts@example.com"}}.Encode(),
 			contentType: "application/x-www-form-urlencoded",
 			wantStatus: http.StatusSeeOther,
 		},

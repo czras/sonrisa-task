@@ -34,7 +34,7 @@ func TestListSubscriptionsShowsDemoUsersSubscription(t *testing.T) {
 func TestCreateSubscriptionPersistsForDemoUserAndRedirects(t *testing.T) {
 	db := testDB(t)
 	store := Store{DB: db}
-	form := url.Values{"geography": {"europe"}, "magnitude": {"4.5"}}
+	form := url.Values{"geography": {"europe"}, "magnitude": {"4.5"}, "email": {"alerts@example.com"}}
 	req := httptest.NewRequest(http.MethodPost, "/subscriptions", strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	rec := httptest.NewRecorder()
@@ -50,8 +50,8 @@ func TestCreateSubscriptionPersistsForDemoUserAndRedirects(t *testing.T) {
 	var count int
 	if err := db.QueryRow(`SELECT count(*) FROM subscriptions s
 		JOIN users u ON u.id = s.user_id
-		WHERE u.email = ? AND s.geography = ? AND s.minimum_magnitude = ?`,
-		demoEmail, "europe", 4.5).Scan(&count); err != nil {
+		WHERE u.email = ? AND s.geography = ? AND s.minimum_magnitude = ? AND s.recipient_email = ?`,
+		demoEmail, "europe", 4.5, "alerts@example.com").Scan(&count); err != nil {
 		t.Fatal(err)
 	}
 	if count != 1 {
@@ -65,14 +65,14 @@ func TestCreateSubscriptionRejectsInvalidInput(t *testing.T) {
 		geography string
 		magnitude string
 	}{
-		{name: "non-numeric magnitude", geography: "europe", magnitude: "large"},
-		{name: "unsupported geography", geography: "moon", magnitude: "4.5"},
-		{name: "unsupported magnitude", geography: "europe", magnitude: "5"},
+		{name: "non-numeric magnitude", geography: "europe", magnitude: "large", email: "alerts@example.com"},
+		{name: "unsupported geography", geography: "moon", magnitude: "4.5", email: "alerts@example.com"},
+		{name: "unsupported magnitude", geography: "europe", magnitude: "5", email: "alerts@example.com"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			store := Store{DB: testDB(t)}
-			form := url.Values{"geography": {tt.geography}, "magnitude": {tt.magnitude}}
+			form := url.Values{"geography": {tt.geography}, "magnitude": {tt.magnitude}, "email": {tt.email}}
 			req := httptest.NewRequest(http.MethodPost, "/subscriptions", strings.NewReader(form.Encode()))
 			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 			rec := httptest.NewRecorder()
@@ -104,4 +104,16 @@ func TestCreateSubscriptionRejectsMalformedForm(t *testing.T) {
 	if rec.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want %d; body: %s", rec.Code, http.StatusBadRequest, rec.Body.String())
 	}
+}
+
+func TestCreateSubscriptionRequiresValidEmail(t *testing.T) {
+ for _, email := range []string{"", "not-an-email"} {
+  store := Store{DB:testDB(t)}
+  form := url.Values{"geography":{"europe"}, "magnitude":{"4.5"}, "email":{email}}
+  req := httptest.NewRequest(http.MethodPost, "/subscriptions", strings.NewReader(form.Encode()))
+  req.Header.Set("Content-Type","application/x-www-form-urlencoded")
+  rec := httptest.NewRecorder()
+  store.createSubscription(rec,req)
+  if rec.Code != http.StatusBadRequest { t.Fatalf("email %q: status=%d want 400",email,rec.Code) }
+ }
 }

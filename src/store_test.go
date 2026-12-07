@@ -23,7 +23,7 @@ func TestMigrateCreatesSchemaAndIsRepeatable(t *testing.T) {
 	if err := migrate(db); err != nil { t.Fatalf("second migrate: %v", err) }
 	var version int
 	if err := db.QueryRow("SELECT version FROM schema_migrations").Scan(&version); err != nil { t.Fatal(err) }
-	if version != 1 { t.Fatalf("migration version = %d, want 1", version) }
+	if version != 2 { t.Fatalf("migration version = %d, want 2", version) }
 }
 
 func TestEnsureDemoUserIsStableAndRequiresEmail(t *testing.T) {
