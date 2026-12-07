@@ -11,3 +11,4 @@
 - [0009 - Milestone 2 decisions](0009-milestone-2-decisions.md)
 - [0010 - Milestone 2 framework decision](0010-milestone-2-framework-decision.md)
 - [0011 - M3 execution and commit corrections](0011-m3-execution-and-commit-corrections.md)
+- [0012 - HTTP handler test coverage](0012-http-handler-test-coverage.md)
