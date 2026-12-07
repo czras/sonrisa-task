@@ -64,6 +64,7 @@ func TestCreateSubscriptionRejectsInvalidInput(t *testing.T) {
 		name      string
 		geography string
 		magnitude string
+		email     string
 	}{
 		{name: "non-numeric magnitude", geography: "europe", magnitude: "large", email: "alerts@example.com"},
 		{name: "unsupported geography", geography: "moon", magnitude: "4.5", email: "alerts@example.com"},
