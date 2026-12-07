@@ -18,3 +18,4 @@
 
 - [0016 — Correct demo-user listing test](0016-correct-demo-user-listing-test.md)
 - [0017 — Extract and test HTTP routing](0017-extract-and-test-http-routing.md)
+- [0018 — Fix migration-version assertion and subscription-email test regression](0018-fix-migration-version-assertion.md)

@@ -22,7 +22,7 @@ func TestMigrateCreatesSchemaAndIsRepeatable(t *testing.T) {
 	db := testDB(t)
 	if err := migrate(db); err != nil { t.Fatalf("second migrate: %v", err) }
 	var version int
-	if err := db.QueryRow("SELECT version FROM schema_migrations").Scan(&version); err != nil { t.Fatal(err) }
+	if err := db.QueryRow("SELECT MAX(version) FROM schema_migrations").Scan(&version); err != nil { t.Fatal(err) }
 	if version != 2 { t.Fatalf("migration version = %d, want 2", version) }
 }
 
