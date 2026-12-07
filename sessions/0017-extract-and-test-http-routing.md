@@ -21,4 +21,4 @@ For the routing change, I'll also make the root route exact (`GET /{$}`), rather
 
 ## Assistant
 
-The routing refactor and tests are committed as `<commit SHA>` (`refactor: extract and test HTTP routes`). I did not run the test suite here, so please run it and report any failures; I have not claimed validation.
+The routing refactor and tests are committed as `94fbf04773acbddb3ae83e1ae4321b844660e5f4` (`refactor: extract and test HTTP routes`). I did not run the test suite here, so please run it and report any failures; I have not claimed validation.
