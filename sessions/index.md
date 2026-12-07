@@ -12,3 +12,4 @@
 - [0010 - Milestone 2 framework decision](0010-milestone-2-framework-decision.md)
 - [0011 - M3 execution and commit corrections](0011-m3-execution-and-commit-corrections.md)
 - [0012 - HTTP handler test coverage](0012-http-handler-test-coverage.md)
+- [0013 — Align subscription listing test with demo-user model](0013-demo-user-subscription-list-test.md)
