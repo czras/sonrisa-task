@@ -10,3 +10,4 @@
 - [0004 - USGS Earthquakes as source](0004-usgs-earthquakes-as-alert-source.md)
 - [0005 - USGS feasibility](0005-usgs-feasibility.md)
 - [0006 - Subscription model](0006-subscription-model.md)
+- [0007 - Milestone 2 design decisions](0007-milestone-2-design-decisions.md)
