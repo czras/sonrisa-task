@@ -8,3 +8,4 @@
   - [0004 - Deliverables and acceptance](0002-design/0004-deliverables-and-acceptance.md)
 - [0003 - Execution plan](0003-execution-plan.md)
 - [0004 - USGS Earthquakes as source](0004-usgs-earthquakes-as-alert-source.md)
+- [0005 - USGS feasibility](0005-usgs-feasibility.md)
