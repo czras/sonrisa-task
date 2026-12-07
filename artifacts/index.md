@@ -1,3 +1,9 @@
 # Artifacts index
 
 - [0001 — Initial implementation plan](0001-initial-plan.md)
+- [0002 - Design](0002-design/)
+  - [0001 - Scope and assumptions](0002-design/0001-scope-and-assumptions.md)
+  - [0002 - MVP requirements](0002-design/0002-mvp-requirements.md)
+  - [0003 - Architecture and design](0002-design/0003-architecture-and-design.md)
+  - [0004 - Deliverables and acceptance](0002-design/0004-deliverables-and-acceptance.md)
+- [0003 - Execution plan](0003-execution-plan.md)
