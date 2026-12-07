@@ -7,3 +7,4 @@
   - [0003 - Architecture and design](0002-design/0003-architecture-and-design.md)
   - [0004 - Deliverables and acceptance](0002-design/0004-deliverables-and-acceptance.md)
 - [0003 - Execution plan](0003-execution-plan.md)
+- [0004 - USGS Earthquakes as source](0004-usgs-earthquakes-as-alert-source.md)
