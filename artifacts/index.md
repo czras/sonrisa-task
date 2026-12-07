@@ -12,3 +12,4 @@
 - [0006 - Subscription model](0006-subscription-model.md)
 - [0007 - Milestone 2 design decisions](0007-milestone-2-design-decisions.md)
 - [0008 - Framework and implementation approach](0008-framework-and-implementation-approach.md)
+- [0009 - M4 ingestion and matching](0009-m4-ingestion-and-matching.md)

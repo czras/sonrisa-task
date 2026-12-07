@@ -20,3 +20,13 @@ Configuration:
 
 The subscription model enforces ownership through `user_id`; the current demo handler
 uses one fixed user until authentication is implemented.
+
+## Ingestion (Milestone 4)
+
+The source adapter is available programmatically through `USGSClient.Fetch` and
+`Store.IngestUSGS`. It reads the USGS all-day GeoJSON feed, persists normalized events,
+and creates pending email delivery jobs for newly observed matches. It does not send
+notifications and is not scheduled or exposed as an HTTP endpoint yet.
+
+See `../artifacts/0009-m4-ingestion-and-matching.md` for matching, deduplication,
+validation, and known geography-classification limitations.
