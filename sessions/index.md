@@ -15,3 +15,5 @@
 - [0013 — Align subscription listing test with demo-user model](0013-demo-user-subscription-list-test.md)
 - [0014 — Require user-provided transcript when session content is unavailable](0014-user-provided-session-transcript-rule.md)
 - [0015 — Restore session 0013 and preserve prior records](0015-restore-session-record.md)
+
+- [0016 — Correct demo-user listing test](0016-correct-demo-user-listing-test.md)

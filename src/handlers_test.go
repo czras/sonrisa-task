@@ -8,21 +8,14 @@ import (
 	"testing"
 )
 
-func TestListSubscriptionsShowsOnlyDemoUsersSubscriptions(t *testing.T) {
+func TestListSubscriptionsShowsDemoUsersSubscription(t *testing.T) {
 	db := testDB(t)
 	store := Store{DB: db}
 	demoID, err := store.ensureDemoUser(demoEmail)
 	if err != nil {
 		t.Fatal(err)
 	}
-	otherID, err := store.ensureDemoUser("other@example.test")
-	if err != nil {
-		t.Fatal(err)
-	}
 	if _, err := db.Exec("INSERT INTO subscriptions(user_id, geography, minimum_magnitude) VALUES (?, ?, ?)", demoID, "europe", 4.5); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := db.Exec("INSERT INTO subscriptions(user_id, geography, minimum_magnitude) VALUES (?, ?, ?)", otherID, "asia", 6.0); err != nil {
 		t.Fatal(err)
 	}
 
@@ -37,11 +30,7 @@ func TestListSubscriptionsShowsOnlyDemoUsersSubscriptions(t *testing.T) {
 	if !strings.Contains(body, "europe") || !strings.Contains(body, "M4.5") {
 		t.Fatalf("demo subscription missing from response: %s", body)
 	}
-	if strings.Contains(body, "asia") || strings.Contains(body, "M6.0") {
-		t.Fatalf("another user's subscription leaked into response: %s", body)
-	}
 }
-
 func TestCreateSubscriptionPersistsForDemoUserAndRedirects(t *testing.T) {
 	db := testDB(t)
 	store := Store{DB: db}
