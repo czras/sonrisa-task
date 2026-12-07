@@ -2,7 +2,8 @@
 
 - Keep agent session records in `sessions/`; never overwrite or renumber an existing session. Use the next available numeric prefix.
 - Session records must be verbatim transcripts of the communication: record every user prompt and assistant response in exact original wording and order. Do not summarize, paraphrase, or silently omit turns. Preserve formatting/code where available; identify tool activity separately where it is relevant.
-- If exact messages are not available, do not reconstruct or invent them. Keep any existing summary clearly labeled as a summary and note that the verbatim transcript is unavailable for that portion.
+- If session content is not available to the assistant, ask the user to provide a copy of the missing session content before creating the session record. Use the user-provided copy as the transcript source and explicitly note in the record that the transcript was supplied by the user. Do not reconstruct or invent unavailable wording.
+- If exact messages remain unavailable after asking, do not reconstruct or invent them. Keep any existing summary clearly labeled as a summary and note that the verbatim transcript is unavailable for that portion.
 - Keep concrete task plans, designs, and other deliverables in `artifacts/`, separate from session records.
 - Keep application/source code in `src/`.
 - **Every commit that creates or changes source code must include tests verifying that code in the same commit.**
