@@ -47,6 +47,7 @@ The `channel` column is not constrained to email so the next milestone can add S
 - Go package and test compilation checked with `go test -run '^$'` using a temporary local SQLite-driver stub because the environment could not resolve external hosts and the existing `modernc.org/sqlite` module was not cached.
 - Executed the non-database tests successfully: USGS response normalization, HTTP error handling, malformed feature rejection, feed-size limit, representative continent classification, and magnitude/geography matching.
 - Added SQLite-backed tests for migration 3, event persistence, source-revision handling, idempotency, subscription filtering, and pending email work. These tests compile but could not be executed in this environment without the actual SQLite driver.
+- Independently executed the migration SQL and uniqueness constraints with Python's built-in SQLite engine; the schema/migration and duplicate-key smoke check passed.
 
 ## Known limitations and next step
 
@@ -55,4 +56,4 @@ The `channel` column is not constrained to email so the next milestone can add S
 - Geography classification is approximate and should be treated as an explicit MVP trade-off.
 - A malformed feature currently fails the complete feed batch; no partial-ingestion/error quarantine is implemented.
 
-**Exit criterion:** the code path now supports ingesting, persisting, and matching a USGS event to an enabled subscription while recording pending delivery work without sending a notification. Full SQLite-backed runtime verification remains pending execution in an environment with the declared Go dependency available.
+**Exit criterion:** the code path now supports ingesting, persisting, and matching a USGS event to an enabled subscription while recording pending delivery work without sending a notification. The Go SQLite-backed integration tests remain pending execution in an environment with the declared Go dependency available.
