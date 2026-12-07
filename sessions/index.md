@@ -7,3 +7,4 @@
 - [0005 - Design and execution](0005-design-and-execution.md)
 - [0006 - Alert source](0006-alert-source.md)
 - [0007 - USGS feasibility](0007-usgs-feasibility.md)
+- [0008 - Subscription model](0008-subscription-model.md)

@@ -9,3 +9,4 @@
 - [0003 - Execution plan](0003-execution-plan.md)
 - [0004 - USGS Earthquakes as source](0004-usgs-earthquakes-as-alert-source.md)
 - [0005 - USGS feasibility](0005-usgs-feasibility.md)
+- [0006 - Subscription model](0006-subscription-model.md)
