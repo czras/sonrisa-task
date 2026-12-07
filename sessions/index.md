@@ -17,3 +17,4 @@
 - [0015 — Restore session 0013 and preserve prior records](0015-restore-session-record.md)
 
 - [0016 — Correct demo-user listing test](0016-correct-demo-user-listing-test.md)
+- [0017 — Extract and test HTTP routing](0017-extract-and-test-http-routing.md)

@@ -20,12 +20,9 @@ func main() {
 	if err := migrate(db); err != nil { log.Fatal(err) }
 
 	store := Store{DB: db}
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /", store.home)
-	mux.HandleFunc("GET /subscriptions", store.listSubscriptions)
-	mux.HandleFunc("POST /subscriptions", store.createSubscription)
+	handler := routes(store)
 	log.Printf("listening on %s", addr)
-	log.Fatal(http.ListenAndServe(addr, mux))
+	log.Fatal(http.ListenAndServe(addr, handler))
 }
 
 func env(key, fallback string) string {
