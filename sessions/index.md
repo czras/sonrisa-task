@@ -21,3 +21,4 @@
 - [0018 — Fix migration-version assertion and subscription-email test regression](0018-fix-migration-version-assertion.md)
 - [0019 — Milestone 4: USGS ingestion and matching](0019-m4-ingestion-and-matching.md)
 - [0020 — README and manual testing documentation](0020-readme-and-manual-testing.md)
+- [0021 — Add Arch Linux installation instructions](0021-arch-linux-install-instructions.md)
